@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160d11">
+  <meta name="description" content="An after-hours museum for ideas left halfway. Open an exhibit or bring two to the curator's table.">
+  <title>Museum of Unfinished Things</title>
+  <link rel="stylesheet" href="museum.css">
+  <script type="module" src="museum.js"></script>
+</head>
+<body>
+  <a class="skip" href="#gallery-title">Skip to exhibits</a>
+  <header class="masthead">
+    <a class="wordmark" href="#top"><span aria-hidden="true">◈</span> The Unfinished Museum</a>
+    <nav aria-label="Museum">
+      <a href="#table">Curator’s table <span id="nav-count" aria-hidden="true"></span></a>
+      <button class="text-button" id="open-notebook">Notebook <span id="notebook-count" aria-hidden="true"></span></button>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="gallery" aria-labelledby="museum-name">
+      <div class="intro">
+        <p class="eyebrow"><span></span> The after-hours collection <span></span></p>
+        <h1 id="museum-name">Museum of<br><em>Unfinished Things</em></h1>
+        <p>Three ideas left halfway. Open an exhibit to see what it could become.</p>
+      </div>
+      <h2 class="sr-only" id="gallery-title" tabindex="-1">Exhibits</h2>
+      <div id="exhibits" class="exhibits"></div>
+    </section>
+    <section class="workbench" id="table" aria-labelledby="table-title">
+      <div>
+        <p class="eyebrow">The workroom</p>
+        <h2 id="table-title" tabindex="-1">Curator’s table</h2>
+        <p>Bring two exhibits together to try a small experiment.</p>
+      </div>
+      <ol id="table-slots" class="slots" aria-label="Exhibits on the table"></ol>
+      <div id="table-actions" class="table-actions">
+        <button class="button primary" id="combine" disabled>Combine exhibits</button>
+        <a class="text-button" href="#gallery-title">Back to exhibits ↑</a>
+      </div>
+    </section>
+  </main>
+  <footer><span aria-hidden="true">◈</span> Museum of Unfinished Things</footer>
+  <p class="sr-only" id="live-status" role="status"></p>
+  <dialog id="exhibit-dialog" aria-labelledby="exhibit-title">
+    <div class="panel">
+      <form method="dialog" class="close"><button aria-label="Close exhibit" autofocus>×</button></form>
+      <div id="exhibit-detail"></div>
+      <div class="actions">
+        <button class="button primary" id="revive">Revive</button>
+        <button class="button" id="place">Place on curator’s table</button>
+        <button class="text-button" id="rest">Let it rest</button>
+      </div>
+      <p class="notice" id="exhibit-status" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="draft-dialog" aria-labelledby="draft-heading">
+    <div class="panel">
+      <form method="dialog" class="close"><button aria-label="Close experiment" autofocus>×</button></form>
+      <p class="eyebrow">Authored suggestion</p>
+      <h2 id="draft-heading">Experiment sheet</h2>
+      <ul id="draft-sources" class="sources" aria-label="Source exhibits"></ul>
+      <form id="draft-form">
+        <label for="draft-title">Title</label>
+        <input id="draft-title" required maxlength="100">
+        <label for="draft-text">Experiment</label>
+        <textarea id="draft-text" required maxlength="4000" rows="7"></textarea>
+        <div class="actions">
+          <button class="button primary" type="submit">Save to notebook</button>
+          <button class="button" id="export" type="button">Export text</button>
+        </div>
+        <p class="notice" id="draft-status" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="notebook-dialog" aria-labelledby="notebook-heading">
+    <div class="panel">
+      <form method="dialog" class="close"><button aria-label="Close notebook" autofocus>×</button></form>
+      <p class="eyebrow">Saved experiments</p>
+      <h2 id="notebook-heading">Notebook</h2>
+      <p>Your saves live in this browser.</p>
+      <div id="notebook-list"></div>
+    </div>
+  </dialog>
+</body>
+</html>
